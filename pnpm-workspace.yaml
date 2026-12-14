@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - '@cloudflare/workers-types@5.20261211.1'
+  - vite@8.4.3
+allowBuilds:
+  workerd: true

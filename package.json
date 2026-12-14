@@ -1,0 +1,21 @@
+{
+  "name": "bookb",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import-bookmarks": "node scripts/import-bookmarks.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && cf deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/workers-types": "^5.20261211.1",
+    "cf": "^1.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.3"
+  }
+}

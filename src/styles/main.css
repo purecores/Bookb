@@ -1,0 +1,1393 @@
+:root {
+  /* Palette tokens (light / dark raw values for fallback + light-dark()) */
+  --bg-light: #f6f7f9;
+  --bg-dark: #0c0e13;
+  --surface-light: #ffffff;
+  --surface-dark: #141821;
+  --surface-hover-light: #f0f3f8;
+  --surface-hover-dark: #1b2130;
+  --surface-subtle-light: #edf0f5;
+  --surface-subtle-dark: #191f2b;
+  --border-light: #e2e6ee;
+  --border-dark: #232a38;
+  --border-strong-light: #cdd4e1;
+  --border-strong-dark: #323c50;
+  --ink-light: #11141b;
+  --ink-dark: #f2f4f8;
+  --muted-light: #50596b;
+  --muted-dark: #98a2b3;
+  --accent-light: #1d4ed8;
+  --accent-dark: #60a5fa;
+  --accent-ink-light: #ffffff;
+  --accent-ink-dark: #0a1020;
+  --accent-soft-light: rgba(29, 78, 216, 0.09);
+  --accent-soft-dark: rgba(96, 165, 250, 0.14);
+  --pin-light: #b45309;
+  --pin-dark: #fbbf24;
+  --topbar-bg-light: rgba(246, 247, 249, 0.93);
+  --topbar-bg-dark: rgba(12, 14, 19, 0.93);
+  --scrollbar-thumb-light: #c4cbd8;
+  --scrollbar-thumb-dark: #333d52;
+
+  /* Default light fallback */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-hover: var(--surface-hover-light);
+  --surface-subtle: var(--surface-subtle-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --accent: var(--accent-light);
+  --accent-ink: var(--accent-ink-light);
+  --accent-soft: var(--accent-soft-light);
+  --pin: var(--pin-light);
+  --topbar-bg: var(--topbar-bg-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  /* Strict 3-size body scale */
+  --text-heading: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-sm: 0.8125rem;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  /* Layout geometry */
+  --topbar-h: 60px;
+  --sidebar-w: 268px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-hover: var(--surface-hover-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --accent: var(--accent-dark);
+    --accent-ink: var(--accent-ink-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --pin: var(--pin-dark);
+    --topbar-bg: var(--topbar-bg-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+    --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --pin: light-dark(var(--pin-light), var(--pin-dark));
+    --topbar-bg: light-dark(var(--topbar-bg-light), var(--topbar-bg-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+}
+
+/* Sync CSS color-scheme with <meta name="color-scheme"> override */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Theme toggle icon visibility driven purely by CSS + meta/media */
+.ThemeToggle-toLight {
+  display: none;
+}
+.ThemeToggle-toDark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .ThemeToggle-toDark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .ThemeToggle-toLight {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ThemeToggle-toDark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ThemeToggle-toLight {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .ThemeToggle-toDark {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .ThemeToggle-toLight {
+  display: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Top Bar */
+.TopBar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.TopBar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--topbar-h);
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.TopBar-brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.Brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 2px;
+  border-radius: var(--radius-sm);
+}
+
+.Brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  flex-shrink: 0;
+}
+
+.Brand-name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Search Box */
+.SearchBox {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.SearchBox-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.SearchBox-input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 36px 0 36px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-body);
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  appearance: none;
+}
+
+.SearchBox-input::placeholder {
+  color: var(--muted);
+}
+
+.SearchBox-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.SearchBox-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.SearchBox-meta {
+  position: absolute;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.SearchBox-clear {
+  position: absolute;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.SearchBox-clear:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.SearchBox-clear[hidden] {
+  display: none;
+}
+
+/* Header Controls */
+.TopBar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.IconBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+
+.IconBtn:hover {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.SegmentedControl {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+}
+
+.SegmentedControl-option {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.SegmentedControl-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.SegmentedControl-option > span {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--muted);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.SegmentedControl-option input:checked + span {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.SegmentedControl-option input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Mobile Quick Category Rail */
+.QuickRail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0 16px 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.QuickRail::-webkit-scrollbar {
+  display: none;
+}
+
+.QuickRail-item {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+
+.QuickRail-item[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.QuickRail-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+
+/* Main App Shell */
+.AppShell {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 1560px;
+  margin: 0 auto;
+  min-height: calc(100svh - var(--topbar-h));
+}
+
+.Sidebar {
+  display: none;
+}
+
+.Main {
+  min-width: 0;
+  padding: 20px 16px calc(56px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Sidebar Navigation Tree */
+.NavSection {
+  margin-bottom: 18px;
+}
+
+.NavSection-label {
+  margin: 0 0 6px;
+  padding: 0 10px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.NavList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.NavItem-row {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  transition: background-color 140ms var(--ease-out);
+}
+
+.NavItem-row:hover {
+  background: var(--surface-subtle);
+}
+
+.NavItem-row.is-active {
+  background: var(--accent-soft);
+}
+
+.NavItem-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  margin-left: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.NavItem-toggle svg {
+  transition: transform 160ms var(--ease-out);
+}
+
+.NavItem-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.NavItem-spacer {
+  width: 12px;
+  flex-shrink: 0;
+}
+
+.NavItem-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 7px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.NavItem-row.is-active .NavItem-btn {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.NavItem-icon {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.NavItem-row.is-active .NavItem-icon {
+  color: var(--accent);
+}
+
+.NavItem-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.NavItem-count {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.NavItem-row.is-active .NavItem-count {
+  color: var(--accent);
+}
+
+.NavChildren {
+  list-style: none;
+  margin: 2px 0 4px 13px;
+  padding: 0 0 0 8px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.NavChildren[hidden] {
+  display: none;
+}
+
+/* Workspace Header */
+.WorkspaceBar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.WorkspaceBar-heading {
+  min-width: 0;
+}
+
+.WorkspaceTitle {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.WorkspaceSub {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.WorkspaceBar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.NativeSelect {
+  height: 36px;
+  padding: 0 28px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out);
+}
+
+.NativeSelect:hover {
+  border-color: var(--border-strong);
+}
+
+/* Breadcrumbs */
+.Breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.Breadcrumbs[hidden] {
+  display: none;
+}
+
+.Breadcrumbs-btn {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.Breadcrumbs-btn:hover {
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+
+.Breadcrumbs-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Bookmark Sections */
+.BookmarkRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.FolderSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Defer rendering ONLY for sections below the initial fold */
+.FolderSection.is-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 320px;
+}
+
+.FolderSection-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.FolderSection-titleGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.FolderSection-title {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.FolderSection-parent {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.FolderSection-count {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* Bookmark Grid & List */
+.BookmarkGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.BookmarkGrid.is-list {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* Bookmark Card */
+.BookmarkCard {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  min-width: 0;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.BookmarkCard:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.BookmarkGrid.is-list .BookmarkCard {
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 11px 14px;
+  transform: none;
+}
+
+.BookmarkGrid.is-list .BookmarkCard:last-child {
+  border-bottom: 0;
+}
+
+.BookmarkCard-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.BookmarkGrid.is-list .BookmarkCard-link {
+  align-items: center;
+}
+
+.BookmarkCard-iconWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow: hidden;
+  margin-top: 1px;
+}
+
+.BookmarkCard-iconWrap.has-favicon {
+  background: #f8f9fc;
+  border-color: var(--border);
+}
+
+.BookmarkCard-iconWrap.is-brand-svg {
+  color: var(--ink);
+}
+
+.BookmarkGrid.is-list .BookmarkCard-iconWrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  margin-top: 0;
+}
+
+.BookmarkCard-favicon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.BookmarkCard-monogram {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--monogram-fg, var(--accent));
+}
+
+.BookmarkCard-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.BookmarkGrid.is-list .BookmarkCard-body {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.BookmarkCard-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.BookmarkCard:hover .BookmarkCard-title {
+  color: var(--accent);
+}
+
+.BookmarkCard-desc {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.BookmarkGrid.is-list .BookmarkCard-desc {
+  flex: 1;
+  min-width: 0;
+}
+
+.BookmarkCard-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-top: 2px;
+  min-width: 0;
+}
+
+.BookmarkGrid.is-list .BookmarkCard-meta {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.BookmarkCard-host {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.BookmarkCard-folder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.BookmarkCard-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.CardActionBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out),
+    opacity 140ms var(--ease-out);
+}
+
+.CardActionBtn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.CardActionBtn.is-pinned {
+  color: var(--pin);
+}
+
+mark.SearchHit {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Empty & Skeleton States */
+.EmptyState {
+  padding: 56px 20px;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.EmptyState-title {
+  margin: 0 0 6px;
+  font-size: var(--text-heading);
+  font-weight: 700;
+}
+
+.EmptyState-desc {
+  margin: 0 0 16px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.SkeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.SkeletonCard {
+  height: 78px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  opacity: 0.65;
+}
+
+/* Mobile Swipeable Navigation Drawer (MWG navigation-drawer) */
+.Drawer {
+  --drawer-width: min(20rem, 84dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.Drawer::backdrop {
+  background: #000000;
+  opacity: calc(var(--drawer-backdrop) * 0.48);
+}
+
+.Drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.Drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .Drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.Drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.Drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100svh;
+  background: var(--surface);
+  color: var(--ink);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  scroll-snap-align: start;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.Drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 12px 18px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+
+.Drawer-body {
+  padding: 12px 10px 24px;
+  overflow-y: auto;
+}
+
+@supports (animation-timeline: scroll()) {
+  .Drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .Drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+/* Modal Dialog (Data Import / Export) */
+.Modal {
+  width: min(460px, calc(100dvw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+}
+
+.Modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.Modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.Modal-title {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 700;
+}
+
+.Modal-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.Modal-desc,
+.Modal-hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.Modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.Modal-sectionTitle {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.FileDrop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.FileDrop:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.FileDrop input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.Modal-actionRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.PrimaryBtn,
+.SecondaryBtn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms var(--ease-out), background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+
+.PrimaryBtn {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.PrimaryBtn:hover {
+  opacity: 0.92;
+}
+
+.SecondaryBtn {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.SecondaryBtn:hover {
+  background: var(--surface-subtle);
+}
+
+.TextAction {
+  align-self: flex-start;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.TextAction:hover {
+  color: var(--ink);
+}
+
+.TextAction[hidden] {
+  display: none;
+}
+
+/* Toast Notification */
+.Toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.Toast[hidden] {
+  display: none;
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 600px) {
+  .BookmarkGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .MobileMenuBtn,
+  .QuickRail {
+    display: none;
+  }
+
+  .TopBar-inner {
+    padding: 0 24px;
+  }
+
+  .AppShell {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+
+  .Sidebar {
+    display: block;
+    border-right: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .Sidebar-scroll {
+    position: sticky;
+    top: var(--topbar-h);
+    height: calc(100svh - var(--topbar-h));
+    overflow-y: auto;
+    padding: 18px 12px 32px;
+    scrollbar-width: thin;
+  }
+
+  .Main {
+    padding: 26px 32px 64px;
+  }
+
+  .BookmarkGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .BookmarkCard-actions {
+    opacity: 0;
+    transition: opacity 150ms var(--ease-out);
+  }
+
+  .BookmarkCard:hover .BookmarkCard-actions,
+  .BookmarkCard:focus-within .BookmarkCard-actions,
+  .BookmarkCard.has-pin .BookmarkCard-actions {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1240px) {
+  .BookmarkGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .TopBar-inner {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .TopBar-brandGroup {
+    gap: 4px;
+  }
+
+  .TopBar .Brand-name {
+    display: none;
+  }
+
+  .TopBar-actions {
+    gap: 2px;
+  }
+
+  .IconBtn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .SearchBox-input {
+    height: 36px;
+    padding: 0 32px 0 34px;
+    font-size: var(--text-sm);
+  }
+
+  .SearchBox-meta {
+    display: none;
+  }
+
+  .SegmentedControl {
+    display: none;
+  }
+
+  .QuickRail {
+    padding: 0 12px 10px;
+  }
+
+  .Main {
+    padding: 16px 12px calc(52px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .WorkspaceBar {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .BookmarkCard {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .BookmarkGrid.is-list .BookmarkCard-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

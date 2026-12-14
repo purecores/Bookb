@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cloudflare/
+.wrangler/
+.cf/
+*.log
+.DS_Store
